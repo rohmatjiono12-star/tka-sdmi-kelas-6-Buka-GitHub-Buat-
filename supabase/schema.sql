@@ -79,9 +79,12 @@ alter table public.attempts enable row level security;
 drop policy if exists "profile read own" on public.profiles;
 create policy "profile read own" on public.profiles
 for select to authenticated using (id = auth.uid());
+-- Limit profile edits to the display name; authenticated users cannot change role.
+revoke update on public.profiles from authenticated;
+grant update (full_name) on public.profiles to authenticated;
 drop policy if exists "profile update own name" on public.profiles;
 create policy "profile update own name" on public.profiles
-for update to authenticated using (id = auth.uid()) with check (id = auth.uid() and role = (select p.role from public.profiles p where p.id = auth.uid()));
+for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
 
 -- Teachers see classes they own; students see classes they joined.
 drop policy if exists "class read related" on public.classes;
