@@ -1,0 +1,1 @@
+# TKA SD/MI Kelas 6\nWebsite latihan Bahasa Indonesia dan Matematika kelas 6 SD/MI.\n\nFitur: latihan pilihan ganda, simulasi waktu 10 menit, penilaian otomatis, pembahasan, dan riwayat lokal browser.\n\nSoal adalah contoh latihan awal, bukan bank soal resmi yang telah diverifikasi. Login multi-peran dan sinkronisasi lintas perangkat memerlukan backend/database dan belum aktif.\n
