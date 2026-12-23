@@ -9,7 +9,8 @@ function renderHistory(){
  target.innerHTML=rows.map((r,i)=>'<article class="history-card"><div><b>'+escapeHistory(r.student_name||'Tanpa nama')+'</b><small>'+escapeHistory(r.school_name||'Sekolah tidak diisi')+'</small></div><div><span>'+escapeHistory(r.subject||'-')+'</span><strong>Nilai '+Number(r.score||0)+'</strong><small>'+Number(r.correct_answers||0)+' dari '+Number(r.total_questions||5)+' benar</small></div><time>'+escapeHistory(r.date||'')+'</time></article>').join('');
 }
 function escapeHistory(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-\nfunction show(h){content.innerHTML=h;modal.classList.remove('hidden')}
+
+function show(h){content.innerHTML=h;modal.classList.remove('hidden')}
 function close(){modal.classList.add('hidden');clearInterval(timer)}
 document.getElementById('close').onclick=close;
 modal.onclick=e=>{if(e.target===modal)close()};
@@ -32,4 +33,6 @@ document.querySelectorAll('[data-subject]').forEach(b=>b.onclick=()=>pick(b.data
 document.getElementById('startParticipantTest').onclick=()=>{const name=document.getElementById('participantName').value.trim();const school=document.getElementById('participantSchool').value.trim();const chosen=document.getElementById('participantSubject').value;if(!name||!school||!chosen){alert('Isi mata pelajaran, nama peserta, dan asal sekolah terlebih dahulu.');return}student={name,school};subject=chosen;begin();};
 document.getElementById('startBtn').onclick=()=>pick('');
 document.getElementById('loginBtn')?.remove();
-\ndocument.getElementById('refreshHistory')?.addEventListener('click',renderHistory);\nrenderHistory();\n
+
+document.getElementById('refreshHistory')?.addEventListener('click',renderHistory);
+renderHistory();
